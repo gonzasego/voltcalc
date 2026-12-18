@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="pt"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Calculadora de consumo elétrico e custo em euros | VoltCalc</title>
+<meta name="description" content="Calcule quanto consome um aparelho em kWh e quanto custa por mês e por ano conforme a potência, as horas de uso e o preço do kWh.">
+<link rel="canonical" href="https://gonzasego.github.io/voltcalc/calculadora-consumo-eletrico.html">
+<link rel="alternate" hreflang="pt" href="https://gonzasego.github.io/voltcalc/calculadora-consumo-eletrico.html">
+<link rel="alternate" hreflang="es" href="https://gonzasego.github.io/voltcalc/calculadora-consumo-electrico.html">
+<link rel="icon" type="image/svg+xml" href="icon.svg">
+<meta property="og:title" content="Calculadora de consumo elétrico e custo em euros">
+<meta property="og:description" content="Calcule quanto consome um aparelho em kWh e quanto custa por mês e por ano conforme a potência, as horas de uso e o preço do kWh.">
+<meta property="og:type" content="website"><meta property="og:url" content="https://gonzasego.github.io/voltcalc/calculadora-consumo-eletrico.html">
+<style>
+:root{--bg:#0b1220;--panel:#121c30;--line:#26365a;--text:#eef2fa;--muted:#a7b4cc;--amber:#ffb020}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;background:var(--bg);color:var(--text);line-height:1.65}
+.wrap{max-width:860px;margin:0 auto;padding:26px 18px 64px}
+a{color:var(--amber)}header a{color:var(--text);text-decoration:none;font-weight:850}
+h1{font-size:clamp(28px,5vw,42px);line-height:1.12;margin:26px 0 12px}h2{margin:34px 0 8px}
+p,li{color:#d5ddef}.lead{color:var(--muted);font-size:18px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:22px;margin:24px 0}
+label{display:block;font-size:13px;color:var(--muted);font-weight:650;margin:12px 0 5px}
+input,select{width:100%;background:#0d1628;color:var(--text);border:1px solid var(--line);border-radius:10px;padding:11px 12px;font-size:16px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(max-width:560px){.row{grid-template-columns:1fr}}
+.result{margin-top:18px;background:#0d1628;border:1px dashed #3a4f7d;border-radius:12px;padding:16px}
+.big{font-size:28px;font-weight:850;color:var(--amber)}.detail{color:var(--muted)}
+.formula{background:#0d1628;border-radius:10px;padding:12px 16px;font-family:ui-monospace,monospace}
+nav.links{display:flex;flex-wrap:wrap;gap:10px;margin-top:36px}
+nav.links a{border:1px solid var(--line);border-radius:999px;padding:8px 14px;text-decoration:none;color:var(--text);font-size:14px}
+footer{color:var(--muted);font-size:13px;margin-top:40px;border-top:1px solid var(--line);padding-top:16px}
+</style></head>
+<body data-calc="energy"><div class="wrap">
+<header><a href="./">VoltCalc ES·PT</a></header>
+<h1>Calculadora de consumo elétrico e custo em euros</h1><p class="lead">Quanto lhe custa esse aquecedor, o ar condicionado ou o frigorífico? Indique a potência em watts, as horas de uso por dia e o preço do kWh da sua fatura.</p>
+<div class="card"><div class="row">
+<div><label>Potência (W)</label><input id="watts" type="number" step="any" value="1500"></div>
+<div><label>Quantidade</label><input id="qty" type="number" step="any" value="1"></div></div>
+<div class="row"><div><label>Horas por dia</label><input id="hours" type="number" step="any" value="4"></div>
+<div><label>Preço (€/kWh)</label><input id="price" type="number" step="any" value="0.20"></div></div>
+<div class="result" id="out"></div></div>
+<h2>Como se calcula</h2>
+<p class="formula">kWh = W · horas · dias / 1000 &nbsp;·&nbsp; custo = kWh · preço do kWh</p>
+<h2>Exemplo</h2><p>Um aquecedor de 1.500 W usado 4 horas por dia consome 6 kWh diários, cerca de 180 kWh por mês. A 0,20 €/kWh são <b>36 € por mês</b> só esse aparelho. É por isso que o aquecimento elétrico pesa tanto na fatura de inverno.</p>
+<h2>Dicas para baixar o consumo</h2><ul><li>Veja a potência real na etiqueta do aparelho, não a máxima da caixa.</li><li>Aparelhos com termóstato não consomem o tempo todo: estime as horas efetivas.</li><li>Compare o preço do kWh da fatura já com impostos para um custo mais real.</li></ul>
+<nav class="links"><a href="./">Todas as calculadoras</a><a href="calculadora-seccao-cabo.html">Calculadora de secção do cabo e queda de tensão</a><a href="calculadora-potencia-corrente.html">Calculadora de potência e corrente elétrica</a><a href="calculadora-orcamento-eletricista.html">Calculadora de orçamento para eletricistas</a></nav>
+<footer>Resultados orientativos. Verifique sempre as regras em vigor e consulte um profissional habilitado.</footer>
+</div><script>
+const $=id=>document.getElementById(id), num=id=>parseFloat(String($(id).value).replace(',','.'))||0;
+const fmt=(n,d=2)=>isFinite(n)?n.toLocaleString(document.documentElement.lang==='pt'?'pt-PT':'es-ES',{minimumFractionDigits:d,maximumFractionDigits:d}):'—';
+function current(sys,kw,v,pf){return kw>0&&v>0&&pf>0?(sys===3?kw*1000/(Math.sqrt(3)*v*pf):kw*1000/(v*pf)):NaN}
+function calcCable(){const sys=parseInt($('sys').value),rho=parseFloat($('mat').value),v=num('volt'),L=num('len'),drop=num('drop');
+ const I=current(sys,num('kw'),v,num('pf')),k=sys===3?Math.sqrt(3):2;
+ if(!(I>0&&L>0&&drop>0)){$('out').innerHTML='—';return}
+ const minA=k*I*rho*L/(v*drop/100),std=[1.5,2.5,4,6,10,16,25,35,50,70,95,120,150,185,240].find(s=>s>=minA)||240;
+ const real=k*I*rho*L/std/v*100;
+ $('out').innerHTML='<div class="big">'+fmt(std,1)+' mm²</div><div class="detail">'+fmt(I,1)+' A · '+fmt(minA,2)+' mm² · '+fmt(real,2)+'%</div>'}
+function calcPower(){const I=current(parseInt($('sys').value),num('kw'),num('volt'),num('pf'));
+ $('out').innerHTML=I>0?'<div class="big">'+fmt(I,1)+' A</div>':'—'}
+function calcEnergy(){const day=num('watts')*num('qty')*num('hours')/1000,month=day*30;
+ $('out').innerHTML='<div class="big">'+fmt(month*num('price'))+' €</div><div class="detail">'+fmt(day)+' kWh/d · '+fmt(month,1)+' kWh/m · '+fmt(day*365*num('price'))+' €/a</div>'}
+function calcQuote(){const base=num('hours')*num('rate')+num('materials')+num('other');
+ const sub=base*(1+num('margin')/100),total=sub*(1+num('vat')/100);
+ $('out').innerHTML='<div class="big">'+fmt(total)+' €</div><div class="detail">'+fmt(sub)+' € + IVA</div>'}
+const CALCS={cable:calcCable,power:calcPower,energy:calcEnergy,quote:calcQuote};
+document.querySelectorAll('input,select').forEach(el=>el.addEventListener('input',()=>CALCS[document.body.dataset.calc]()));
+CALCS[document.body.dataset.calc]();
+</script></body></html>

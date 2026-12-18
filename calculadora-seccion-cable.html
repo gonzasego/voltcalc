@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Calculadora de sección de cable y caída de tensión | VoltCalc</title>
+<meta name="description" content="Calculá la sección mínima del cable según potencia, longitud y caída de tensión admisible. Monofásico y trifásico, cobre y aluminio, gratis y sin registro.">
+<link rel="canonical" href="https://gonzasego.github.io/voltcalc/calculadora-seccion-cable.html">
+<link rel="alternate" hreflang="es" href="https://gonzasego.github.io/voltcalc/calculadora-seccion-cable.html">
+<link rel="alternate" hreflang="pt" href="https://gonzasego.github.io/voltcalc/calculadora-seccao-cabo.html">
+<link rel="icon" type="image/svg+xml" href="icon.svg">
+<meta property="og:title" content="Calculadora de sección de cable y caída de tensión">
+<meta property="og:description" content="Calculá la sección mínima del cable según potencia, longitud y caída de tensión admisible. Monofásico y trifásico, cobre y aluminio, gratis y sin registro.">
+<meta property="og:type" content="website"><meta property="og:url" content="https://gonzasego.github.io/voltcalc/calculadora-seccion-cable.html">
+<style>
+:root{--bg:#0b1220;--panel:#121c30;--line:#26365a;--text:#eef2fa;--muted:#a7b4cc;--amber:#ffb020}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;background:var(--bg);color:var(--text);line-height:1.65}
+.wrap{max-width:860px;margin:0 auto;padding:26px 18px 64px}
+a{color:var(--amber)}header a{color:var(--text);text-decoration:none;font-weight:850}
+h1{font-size:clamp(28px,5vw,42px);line-height:1.12;margin:26px 0 12px}h2{margin:34px 0 8px}
+p,li{color:#d5ddef}.lead{color:var(--muted);font-size:18px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:22px;margin:24px 0}
+label{display:block;font-size:13px;color:var(--muted);font-weight:650;margin:12px 0 5px}
+input,select{width:100%;background:#0d1628;color:var(--text);border:1px solid var(--line);border-radius:10px;padding:11px 12px;font-size:16px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(max-width:560px){.row{grid-template-columns:1fr}}
+.result{margin-top:18px;background:#0d1628;border:1px dashed #3a4f7d;border-radius:12px;padding:16px}
+.big{font-size:28px;font-weight:850;color:var(--amber)}.detail{color:var(--muted)}
+.formula{background:#0d1628;border-radius:10px;padding:12px 16px;font-family:ui-monospace,monospace}
+nav.links{display:flex;flex-wrap:wrap;gap:10px;margin-top:36px}
+nav.links a{border:1px solid var(--line);border-radius:999px;padding:8px 14px;text-decoration:none;color:var(--text);font-size:14px}
+footer{color:var(--muted);font-size:13px;margin-top:40px;border-top:1px solid var(--line);padding-top:16px}
+</style></head>
+<body data-calc="cable"><div class="wrap">
+<header><a href="./">VoltCalc ES·PT</a></header>
+<h1>Calculadora de sección de cable y caída de tensión</h1><p class="lead">¿Qué sección de cable necesitás para una carga a cierta distancia? Cargá la potencia, la longitud y la caída de tensión que aceptás, y la calculadora te da la corriente, la sección mínima y la sección comercial sugerida.</p>
+<div class="card"><div class="row">
+<div><label>Sistema</label><select id="sys"><option value="1">Monofásico</option><option value="3">Trifásico</option></select></div>
+<div><label>Material</label><select id="mat"><option value="0.0175">Cobre</option><option value="0.0282">Aluminio</option></select></div></div>
+<div class="row"><div><label>Potencia (kW)</label><input id="kw" type="number" step="any" value="3.68"></div>
+<div><label>Tensión (V)</label><input id="volt" type="number" step="any" value="230"></div></div>
+<div class="row"><div><label>Longitud ida (m)</label><input id="len" type="number" step="any" value="30"></div>
+<div><label>Caída admisible (%)</label><input id="drop" type="number" step="any" value="3"></div></div>
+<label>Factor de potencia</label><input id="pf" type="number" step="any" value="0.95">
+<div class="result" id="out"></div></div>
+<h2>Cómo se calcula</h2><p>Primero se obtiene la corriente de la carga y después la sección necesaria para que la caída de tensión no supere el límite elegido. En monofásico la corriente va y vuelve, por eso la longitud se cuenta dos veces; en trifásico equilibrado se usa el factor √3.</p>
+<p class="formula">A = k · I · ρ · L / ΔV &nbsp;·&nbsp; k = 2 (monofásico) / √3 (trifásico)</p>
+<p>ρ es la resistividad del conductor: unos 0,0175 Ω·mm²/m para el cobre y 0,0282 para el aluminio a 20 °C. L es la longitud de ida en metros y ΔV la caída admisible en voltios.</p>
+<h2>Ejemplo</h2><p>Una carga de 3,68 kW a 230 V, a 30 metros, con factor de potencia 0,95, consume unos 16,8 A. Para una caída máxima del 3% la sección mínima calculada es 2,56 mm², así que la sección comercial sugerida es <b>4 mm²</b>, con una caída real cercana al 1,92%.</p>
+<h2>Qué caída de tensión es admisible</h2><p>Como referencia habitual se usa el 3% para iluminación y el 5% para otros circuitos, pero el límite aplicable depende de la normativa y del tipo de instalación de cada país. Si la distancia es larga, la caída de tensión suele mandar más que la corriente admisible.</p>
+<h2>Importante</h2><p>Esta calculadora resuelve solo el criterio de caída de tensión. La sección final también debe cumplir la corriente admisible según el método de instalación, la temperatura, la agrupación de cables y la protección correspondiente. Verificalo siempre con la normativa vigente y un profesional habilitado.</p>
+<nav class="links"><a href="./">Todas las calculadoras</a><a href="calculadora-potencia-corriente.html">Calculadora de potencia y corriente eléctrica</a><a href="calculadora-consumo-electrico.html">Calculadora de consumo eléctrico y coste en euros</a><a href="calculadora-presupuesto-electricista.html">Calculadora de presupuesto para electricistas</a></nav>
+<footer>Resultados orientativos. Verificá siempre la normativa vigente y consultá a un profesional habilitado.</footer>
+</div><script>
+const $=id=>document.getElementById(id), num=id=>parseFloat(String($(id).value).replace(',','.'))||0;
+const fmt=(n,d=2)=>isFinite(n)?n.toLocaleString(document.documentElement.lang==='pt'?'pt-PT':'es-ES',{minimumFractionDigits:d,maximumFractionDigits:d}):'—';
+function current(sys,kw,v,pf){return kw>0&&v>0&&pf>0?(sys===3?kw*1000/(Math.sqrt(3)*v*pf):kw*1000/(v*pf)):NaN}
+function calcCable(){const sys=parseInt($('sys').value),rho=parseFloat($('mat').value),v=num('volt'),L=num('len'),drop=num('drop');
+ const I=current(sys,num('kw'),v,num('pf')),k=sys===3?Math.sqrt(3):2;
+ if(!(I>0&&L>0&&drop>0)){$('out').innerHTML='—';return}
+ const minA=k*I*rho*L/(v*drop/100),std=[1.5,2.5,4,6,10,16,25,35,50,70,95,120,150,185,240].find(s=>s>=minA)||240;
+ const real=k*I*rho*L/std/v*100;
+ $('out').innerHTML='<div class="big">'+fmt(std,1)+' mm²</div><div class="detail">'+fmt(I,1)+' A · '+fmt(minA,2)+' mm² · '+fmt(real,2)+'%</div>'}
+function calcPower(){const I=current(parseInt($('sys').value),num('kw'),num('volt'),num('pf'));
+ $('out').innerHTML=I>0?'<div class="big">'+fmt(I,1)+' A</div>':'—'}
+function calcEnergy(){const day=num('watts')*num('qty')*num('hours')/1000,month=day*30;
+ $('out').innerHTML='<div class="big">'+fmt(month*num('price'))+' €</div><div class="detail">'+fmt(day)+' kWh/d · '+fmt(month,1)+' kWh/m · '+fmt(day*365*num('price'))+' €/a</div>'}
+function calcQuote(){const base=num('hours')*num('rate')+num('materials')+num('other');
+ const sub=base*(1+num('margin')/100),total=sub*(1+num('vat')/100);
+ $('out').innerHTML='<div class="big">'+fmt(total)+' €</div><div class="detail">'+fmt(sub)+' € + IVA</div>'}
+const CALCS={cable:calcCable,power:calcPower,energy:calcEnergy,quote:calcQuote};
+document.querySelectorAll('input,select').forEach(el=>el.addEventListener('input',()=>CALCS[document.body.dataset.calc]()));
+CALCS[document.body.dataset.calc]();
+</script></body></html>

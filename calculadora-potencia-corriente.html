@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Calculadora de potencia y corriente eléctrica | VoltCalc</title>
+<meta name="description" content="Convertí kW a amperios en monofásico y trifásico con factor de potencia. Gratis, sin registro y desde el móvil.">
+<link rel="canonical" href="https://gonzasego.github.io/voltcalc/calculadora-potencia-corriente.html">
+<link rel="alternate" hreflang="es" href="https://gonzasego.github.io/voltcalc/calculadora-potencia-corriente.html">
+<link rel="alternate" hreflang="pt" href="https://gonzasego.github.io/voltcalc/calculadora-potencia-corrente.html">
+<link rel="icon" type="image/svg+xml" href="icon.svg">
+<meta property="og:title" content="Calculadora de potencia y corriente eléctrica">
+<meta property="og:description" content="Convertí kW a amperios en monofásico y trifásico con factor de potencia. Gratis, sin registro y desde el móvil.">
+<meta property="og:type" content="website"><meta property="og:url" content="https://gonzasego.github.io/voltcalc/calculadora-potencia-corriente.html">
+<style>
+:root{--bg:#0b1220;--panel:#121c30;--line:#26365a;--text:#eef2fa;--muted:#a7b4cc;--amber:#ffb020}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;background:var(--bg);color:var(--text);line-height:1.65}
+.wrap{max-width:860px;margin:0 auto;padding:26px 18px 64px}
+a{color:var(--amber)}header a{color:var(--text);text-decoration:none;font-weight:850}
+h1{font-size:clamp(28px,5vw,42px);line-height:1.12;margin:26px 0 12px}h2{margin:34px 0 8px}
+p,li{color:#d5ddef}.lead{color:var(--muted);font-size:18px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:22px;margin:24px 0}
+label{display:block;font-size:13px;color:var(--muted);font-weight:650;margin:12px 0 5px}
+input,select{width:100%;background:#0d1628;color:var(--text);border:1px solid var(--line);border-radius:10px;padding:11px 12px;font-size:16px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(max-width:560px){.row{grid-template-columns:1fr}}
+.result{margin-top:18px;background:#0d1628;border:1px dashed #3a4f7d;border-radius:12px;padding:16px}
+.big{font-size:28px;font-weight:850;color:var(--amber)}.detail{color:var(--muted)}
+.formula{background:#0d1628;border-radius:10px;padding:12px 16px;font-family:ui-monospace,monospace}
+nav.links{display:flex;flex-wrap:wrap;gap:10px;margin-top:36px}
+nav.links a{border:1px solid var(--line);border-radius:999px;padding:8px 14px;text-decoration:none;color:var(--text);font-size:14px}
+footer{color:var(--muted);font-size:13px;margin-top:40px;border-top:1px solid var(--line);padding-top:16px}
+</style></head>
+<body data-calc="power"><div class="wrap">
+<header><a href="./">VoltCalc ES·PT</a></header>
+<h1>Calculadora de potencia y corriente eléctrica</h1><p class="lead">Para elegir protecciones, cables y tableros primero hay que saber cuántos amperios consume una carga. Cargá la potencia en kW, la tensión y el factor de potencia.</p>
+<div class="card"><label>Sistema</label>
+<select id="sys"><option value="1">Monofásico</option><option value="3">Trifásico</option></select>
+<div class="row"><div><label>Potencia (kW)</label><input id="kw" type="number" step="any" value="7.4"></div>
+<div><label>Tensión (V)</label><input id="volt" type="number" step="any" value="230"></div></div>
+<label>Factor de potencia</label><input id="pf" type="number" step="any" value="0.95">
+<div class="result" id="out"></div></div>
+<h2>Las fórmulas</h2>
+<p class="formula">Monofásico: I = P / (V · FP)<br>Trifásico: I = P / (√3 · V · FP)</p>
+<p>P es la potencia activa en vatios, V la tensión (en trifásico, la tensión entre fases, por ejemplo 400 V) y FP el factor de potencia. Una carga resistiva pura, como un calefactor, tiene FP cercano a 1; los motores suelen estar entre 0,8 y 0,9.</p>
+<h2>Ejemplo</h2><p>Un cargador de vehículo eléctrico de 7,4 kW a 230 V con FP 0,95 consume unos <b>33,9 A</b>. La misma potencia en trifásico a 400 V bajaría a unos 11,2 A por fase, por eso las cargas grandes se reparten en tres fases.</p>
+<h2>Para qué sirve</h2><ul><li>Dimensionar el interruptor magnetotérmico y el diferencial.</li><li>Comprobar si la potencia contratada alcanza.</li><li>Estimar la sección de cable junto con la calculadora de caída de tensión.</li></ul>
+<nav class="links"><a href="./">Todas las calculadoras</a><a href="calculadora-seccion-cable.html">Calculadora de sección de cable y caída de tensión</a><a href="calculadora-consumo-electrico.html">Calculadora de consumo eléctrico y coste en euros</a><a href="calculadora-presupuesto-electricista.html">Calculadora de presupuesto para electricistas</a></nav>
+<footer>Resultados orientativos. Verificá siempre la normativa vigente y consultá a un profesional habilitado.</footer>
+</div><script>
+const $=id=>document.getElementById(id), num=id=>parseFloat(String($(id).value).replace(',','.'))||0;
+const fmt=(n,d=2)=>isFinite(n)?n.toLocaleString(document.documentElement.lang==='pt'?'pt-PT':'es-ES',{minimumFractionDigits:d,maximumFractionDigits:d}):'—';
+function current(sys,kw,v,pf){return kw>0&&v>0&&pf>0?(sys===3?kw*1000/(Math.sqrt(3)*v*pf):kw*1000/(v*pf)):NaN}
+function calcCable(){const sys=parseInt($('sys').value),rho=parseFloat($('mat').value),v=num('volt'),L=num('len'),drop=num('drop');
+ const I=current(sys,num('kw'),v,num('pf')),k=sys===3?Math.sqrt(3):2;
+ if(!(I>0&&L>0&&drop>0)){$('out').innerHTML='—';return}
+ const minA=k*I*rho*L/(v*drop/100),std=[1.5,2.5,4,6,10,16,25,35,50,70,95,120,150,185,240].find(s=>s>=minA)||240;
+ const real=k*I*rho*L/std/v*100;
+ $('out').innerHTML='<div class="big">'+fmt(std,1)+' mm²</div><div class="detail">'+fmt(I,1)+' A · '+fmt(minA,2)+' mm² · '+fmt(real,2)+'%</div>'}
+function calcPower(){const I=current(parseInt($('sys').value),num('kw'),num('volt'),num('pf'));
+ $('out').innerHTML=I>0?'<div class="big">'+fmt(I,1)+' A</div>':'—'}
+function calcEnergy(){const day=num('watts')*num('qty')*num('hours')/1000,month=day*30;
+ $('out').innerHTML='<div class="big">'+fmt(month*num('price'))+' €</div><div class="detail">'+fmt(day)+' kWh/d · '+fmt(month,1)+' kWh/m · '+fmt(day*365*num('price'))+' €/a</div>'}
+function calcQuote(){const base=num('hours')*num('rate')+num('materials')+num('other');
+ const sub=base*(1+num('margin')/100),total=sub*(1+num('vat')/100);
+ $('out').innerHTML='<div class="big">'+fmt(total)+' €</div><div class="detail">'+fmt(sub)+' € + IVA</div>'}
+const CALCS={cable:calcCable,power:calcPower,energy:calcEnergy,quote:calcQuote};
+document.querySelectorAll('input,select').forEach(el=>el.addEventListener('input',()=>CALCS[document.body.dataset.calc]()));
+CALCS[document.body.dataset.calc]();
+</script></body></html>
