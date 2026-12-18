@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://gonzasego.github.io/voltcalc/sitemap.xml

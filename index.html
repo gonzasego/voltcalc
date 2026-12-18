@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Calculadoras eléctricas gratis | Calculadoras Elétricas Grátis</title>
+<link rel="canonical" href="https://gonzasego.github.io/voltcalc/">
+<meta property="og:title" content="VoltCalc ES·PT — Calculadoras eléctricas gratis">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://gonzasego.github.io/voltcalc/">
+
+<link rel="icon" type="image/svg+xml" href="icon.svg">
+<meta name="description" content="Calculadoras gratuitas para electricistas y estudiantes: caída de tensión, sección de cable, potencia, corriente, consumo eléctrico y presupuesto de obra. Em português e español.">
+<style>
+  :root{
+    --bg:#0b1220; --panel:#121c30; --panel2:#182540; --line:#26365a;
+    --text:#eef2fa; --muted:#a7b4cc; --amber:#ffb020; --amber2:#ffcf5c;
+    --ok:#37d99a; --radius:16px;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:radial-gradient(900px 500px at 80% -10%,#1d2f57 0,var(--bg) 55%);color:var(--text);line-height:1.5}
+  .wrap{max-width:1080px;margin:0 auto;padding:24px 18px 64px}
+  header{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:10px 0 28px}
+  .brand{display:flex;align-items:center;gap:12px;font-weight:800;letter-spacing:.2px}
+  .bolt{width:44px;height:44px;border-radius:13px;background:linear-gradient(145deg,#16263f,#0d1628);border:1px solid var(--line);display:grid;place-items:center}
+  .bolt svg{width:27px;height:27px}
+  .lang{display:flex;gap:6px}
+  .lang button{background:var(--panel);color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:7px 14px;cursor:pointer;font-weight:700}
+  .lang button.active{background:var(--amber);color:#201400;border-color:var(--amber)}
+  .hero{max-width:760px;margin:18px 0 34px}
+  .hero h1{font-size:clamp(32px,6vw,54px);line-height:1.05;margin:0 0 14px}
+  .hero h1 span{color:var(--amber)}
+  .hero p{color:var(--muted);font-size:18px;margin:0}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px}
+  .card{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:var(--radius);padding:22px;box-shadow:0 18px 40px rgba(0,0,0,.28)}
+  .card h2{margin:0 0 6px;font-size:21px}
+  .card .sub{color:var(--muted);font-size:14px;margin:0 0 18px}
+  label{display:block;font-size:13px;color:var(--muted);margin:12px 0 5px;font-weight:600}
+  input,select{width:100%;background:#0d1628;color:var(--text);border:1px solid var(--line);border-radius:10px;padding:11px 12px;font-size:16px}
+  input:focus,select:focus{outline:2px solid var(--amber);border-color:transparent}
+  .row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .result{margin-top:18px;background:#0d1628;border:1px dashed #3a4f7d;border-radius:12px;padding:14px 16px;min-height:64px}
+  .result .big{font-size:26px;font-weight:850;color:var(--amber2)}
+  .result .detail{color:var(--muted);font-size:14px;margin-top:4px}
+  .formula{color:var(--muted);font-size:13px;margin-top:14px}
+  .pack{margin-top:22px;background:linear-gradient(120deg,#2a1e05,#17233d);border:1px solid #6b4d08;border-radius:var(--radius);padding:26px;display:flex;justify-content:space-between;gap:20px;align-items:center;flex-wrap:wrap}
+  .pack h2{margin:0 0 6px}
+  .pack p{margin:0;color:var(--muted);max-width:640px}
+  .soon{background:var(--amber);color:#201400;font-weight:850;border-radius:999px;padding:10px 18px;white-space:nowrap}
+  footer{color:var(--muted);font-size:13px;margin-top:34px;border-top:1px solid var(--line);padding-top:18px}
+  @media(max-width:560px){.row{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="brand"><div class="bolt"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="5" y="2.5" width="14" height="19" rx="2.5" stroke="#eef2fa" stroke-width="1.6"/><rect x="8" y="5.5" width="8" height="3.4" rx="1" fill="#ffb020"/><circle cx="8.6" cy="12.4" r="1.15" fill="#eef2fa"/><circle cx="12" cy="12.4" r="1.15" fill="#eef2fa"/><circle cx="15.4" cy="12.4" r="1.15" fill="#eef2fa"/><circle cx="8.6" cy="16.4" r="1.15" fill="#eef2fa"/><circle cx="12" cy="16.4" r="1.15" fill="#eef2fa"/><circle cx="15.4" cy="16.4" r="1.15" fill="#ffb020"/></svg></div><div>VoltCalc <span style="color:var(--amber)">ES·PT</span></div></div>
+    <div class="lang">
+      <button id="btn-es" class="active" onclick="setLang('es')">ES</button>
+      <button id="btn-pt" onclick="setLang('pt')">PT</button>
+    </div>
+  </header>
+
+  <section class="hero">
+    <h1 data-es="Calculadoras eléctricas <span>gratis y rápidas</span>" data-pt="Calculadoras elétricas <span>grátis e rápidas</span>"></h1>
+    <p data-es="Para electricistas, instaladores y estudiantes. Sin registro, desde el móvil, en español y portugués." data-pt="Para eletricistas, instaladores e estudantes. Sem registo, no telemóvel, em português e espanhol."></p>
+  </section>
+
+  <main class="grid">
+    <!-- Cable -->
+    <section class="card">
+      <h2 data-es="Sección de cable y caída de tensión" data-pt="Secção do cabo e queda de tensão"></h2>
+      <p class="sub" data-es="Sección mínima según la caída de tensión admisible." data-pt="Secção mínima conforme a queda de tensão admissível."></p>
+      <div class="row">
+        <div><label data-es="Sistema" data-pt="Sistema"></label>
+          <select id="c-system"><option value="1" data-es="Monofásico" data-pt="Monofásico"></option><option value="3" data-es="Trifásico" data-pt="Trifásico"></option></select></div>
+        <div><label data-es="Material" data-pt="Material"></label>
+          <select id="c-material"><option value="0.0175" data-es="Cobre" data-pt="Cobre"></option><option value="0.0282" data-es="Aluminio" data-pt="Alumínio"></option></select></div>
+      </div>
+      <div class="row">
+        <div><label data-es="Potencia (kW)" data-pt="Potência (kW)"></label><input id="c-power" type="number" step="any" value="3.68"></div>
+        <div><label data-es="Tensión (V)" data-pt="Tensão (V)"></label><input id="c-voltage" type="number" step="any" value="230"></div>
+      </div>
+      <div class="row">
+        <div><label data-es="Longitud ida (m)" data-pt="Comprimento ida (m)"></label><input id="c-length" type="number" step="any" value="30"></div>
+        <div><label data-es="Caída admisible (%)" data-pt="Queda admissível (%)"></label><input id="c-drop" type="number" step="any" value="3"></div>
+      </div>
+      <label data-es="Factor de potencia" data-pt="Fator de potência"></label>
+      <input id="c-pf" type="number" step="any" value="0.95">
+      <div class="result" id="c-result"></div>
+      <p class="formula">A = k · I · ρ · L / ΔV &nbsp;·&nbsp; k = 2 (mono) / √3 (tri)</p>
+    </section>
+
+    <!-- Power / current -->
+    <section class="card">
+      <h2 data-es="Potencia y corriente" data-pt="Potência e corrente"></h2>
+      <p class="sub" data-es="Corriente de una carga monofásica o trifásica." data-pt="Corrente de uma carga monofásica ou trifásica."></p>
+      <label data-es="Sistema" data-pt="Sistema"></label>
+      <select id="p-system"><option value="1" data-es="Monofásico" data-pt="Monofásico"></option><option value="3" data-es="Trifásico" data-pt="Trifásico"></option></select>
+      <div class="row">
+        <div><label data-es="Potencia (kW)" data-pt="Potência (kW)"></label><input id="p-power" type="number" step="any" value="7.4"></div>
+        <div><label data-es="Tensión (V)" data-pt="Tensão (V)"></label><input id="p-voltage" type="number" step="any" value="230"></div>
+      </div>
+      <label data-es="Factor de potencia" data-pt="Fator de potência"></label>
+      <input id="p-pf" type="number" step="any" value="0.95">
+      <div class="result" id="p-result"></div>
+      <p class="formula">I = P / (V · FP) &nbsp;·&nbsp; I = P / (√3 · V · FP)</p>
+    </section>
+
+    <!-- Consumption -->
+    <section class="card">
+      <h2 data-es="Consumo y coste eléctrico" data-pt="Consumo e custo elétrico"></h2>
+      <p class="sub" data-es="Cuánto gasta un aparato al mes y al año." data-pt="Quanto gasta um aparelho por mês e por ano."></p>
+      <div class="row">
+        <div><label data-es="Potencia (W)" data-pt="Potência (W)"></label><input id="e-watts" type="number" step="any" value="1500"></div>
+        <div><label data-es="Cantidad" data-pt="Quantidade"></label><input id="e-qty" type="number" step="any" value="1"></div>
+      </div>
+      <div class="row">
+        <div><label data-es="Horas por día" data-pt="Horas por dia"></label><input id="e-hours" type="number" step="any" value="4"></div>
+        <div><label data-es="Precio (€/kWh)" data-pt="Preço (€/kWh)"></label><input id="e-price" type="number" step="any" value="0.20"></div>
+      </div>
+      <div class="result" id="e-result"></div>
+      <p class="formula">kWh = W · h · días / 1000</p>
+    </section>
+
+    <!-- Quote -->
+    <section class="card">
+      <h2 data-es="Presupuesto rápido de obra" data-pt="Orçamento rápido de obra"></h2>
+      <p class="sub" data-es="Mano de obra, materiales, margen e IVA." data-pt="Mão de obra, materiais, margem e IVA."></p>
+      <div class="row">
+        <div><label data-es="Horas de trabajo" data-pt="Horas de trabalho"></label><input id="q-hours" type="number" step="any" value="8"></div>
+        <div><label data-es="Precio por hora (€)" data-pt="Preço por hora (€)"></label><input id="q-rate" type="number" step="any" value="25"></div>
+      </div>
+      <div class="row">
+        <div><label data-es="Materiales (€)" data-pt="Materiais (€)"></label><input id="q-materials" type="number" step="any" value="180"></div>
+        <div><label data-es="Otros gastos (€)" data-pt="Outros gastos (€)"></label><input id="q-other" type="number" step="any" value="30"></div>
+      </div>
+      <div class="row">
+        <div><label data-es="Margen (%)" data-pt="Margem (%)"></label><input id="q-margin" type="number" step="any" value="15"></div>
+        <div><label data-es="IVA (%)" data-pt="IVA (%)"></label><input id="q-vat" type="number" step="any" value="23"></div>
+      </div>
+      <div class="result" id="q-result"></div>
+    </section>
+  </main>
+
+  <section class="pack">
+    <div>
+      <h2 data-es="Pack del electricista ES·PT" data-pt="Pack do eletricista ES·PT"></h2>
+      <p data-es="Plantillas de presupuesto, checklist de obra, glosario técnico español-portugués y tablas rápidas. En preparación." data-pt="Modelos de orçamento, checklist de obra, glossário técnico espanhol-português e tabelas rápidas. Em preparação."></p>
+    </div>
+    <div class="soon" data-es="Próximamente" data-pt="Brevemente"></div>
+  </section>
+
+  <footer data-es="Resultados orientativos. La sección final del cable debe verificarse también por corriente admisible, método de instalación, protecciones y normativa vigente, con un profesional habilitado." data-pt="Resultados orientativos. A secção final do cabo deve ser verificada também pela corrente admissível, método de instalação, proteções e normas em vigor, com um profissional habilitado."></footer>
+</div>
+
+<script>
+let lang = 'es';
+const T = {
+  es:{current:'Corriente',minSection:'Sección mínima calculada',standard:'Sección comercial sugerida',dropWith:'Caída con esa sección',
+      perDay:'por día',perMonth:'por mes',perYear:'por año',subtotal:'Subtotal sin IVA',total:'Total con IVA',invalid:'Completá los valores.'},
+  pt:{current:'Corrente',minSection:'Secção mínima calculada',standard:'Secção comercial sugerida',dropWith:'Queda com essa secção',
+      perDay:'por dia',perMonth:'por mês',perYear:'por ano',subtotal:'Subtotal sem IVA',total:'Total com IVA',invalid:'Preencha os valores.'}
+};
+const $ = id => document.getElementById(id);
+const num = id => parseFloat($(id).value.replace(',','.'));
+const fmt = (n,d=2) => isFinite(n) ? n.toLocaleString(lang==='es'?'es-ES':'pt-PT',{minimumFractionDigits:d,maximumFractionDigits:d}) : '—';
+const eur = n => fmt(n,2) + ' €';
+const SECTIONS = [1.5,2.5,4,6,10,16,25,35,50,70,95,120,150,185,240];
+
+function currentFromPower(system,kw,v,pf){
+  if(!(kw>0&&v>0&&pf>0)) return NaN;
+  return system===3 ? kw*1000/(Math.sqrt(3)*v*pf) : kw*1000/(v*pf);
+}
+function calcCable(){
+  const system=parseInt($('c-system').value), rho=parseFloat($('c-material').value);
+  const kw=num('c-power'), v=num('c-voltage'), L=num('c-length'), drop=num('c-drop'), pf=num('c-pf');
+  const I=currentFromPower(system,kw,v,pf), k=system===3?Math.sqrt(3):2;
+  if(!(I>0&&L>0&&drop>0)){ $('c-result').innerHTML='<div class="detail">'+T[lang].invalid+'</div>'; return; }
+  const minA = k*I*rho*L/(v*drop/100);
+  const std = SECTIONS.find(s=>s>=minA) || SECTIONS[SECTIONS.length-1];
+  const realDrop = k*I*rho*L/std/v*100;
+  $('c-result').innerHTML =
+    '<div class="big">'+fmt(std,1)+' mm²</div>'+
+    '<div class="detail">'+T[lang].current+': <b>'+fmt(I,1)+' A</b> · '+T[lang].minSection+': '+fmt(minA,2)+' mm²<br>'+
+    T[lang].dropWith+': '+fmt(realDrop,2)+'%</div>';
+}
+function calcPower(){
+  const system=parseInt($('p-system').value);
+  const I=currentFromPower(system,num('p-power'),num('p-voltage'),num('p-pf'));
+  $('p-result').innerHTML = I>0
+    ? '<div class="big">'+fmt(I,1)+' A</div><div class="detail">'+T[lang].current+'</div>'
+    : '<div class="detail">'+T[lang].invalid+'</div>';
+}
+function calcEnergy(){
+  const w=num('e-watts'),q=num('e-qty'),h=num('e-hours'),price=num('e-price');
+  if(!(w>0&&q>0&&h>=0&&price>=0)){ $('e-result').innerHTML='<div class="detail">'+T[lang].invalid+'</div>'; return; }
+  const day=w*q*h/1000, month=day*30, year=day*365;
+  $('e-result').innerHTML =
+    '<div class="big">'+eur(month)+' <span style="font-size:15px;color:var(--muted)">'+T[lang].perMonth+'</span></div>'+
+    '<div class="detail">'+fmt(day,2)+' kWh '+T[lang].perDay+' · '+fmt(month,1)+' kWh '+T[lang].perMonth+' · '+eur(year)+' '+T[lang].perYear+'</div>';
+}
+function calcQuote(){
+  const labor=num('q-hours')*num('q-rate');
+  const base=labor+num('q-materials')+num('q-other');
+  const subtotal=base*(1+num('q-margin')/100);
+  const total=subtotal*(1+num('q-vat')/100);
+  if(!isFinite(total)){ $('q-result').innerHTML='<div class="detail">'+T[lang].invalid+'</div>'; return; }
+  $('q-result').innerHTML =
+    '<div class="big">'+eur(total)+'</div>'+
+    '<div class="detail">'+T[lang].subtotal+': '+eur(subtotal)+' · '+T[lang].total+'</div>';
+}
+function calcAll(){ calcCable(); calcPower(); calcEnergy(); calcQuote(); }
+function setLang(l){
+  lang=l; document.documentElement.lang=l;
+  $('btn-es').classList.toggle('active',l==='es');
+  $('btn-pt').classList.toggle('active',l==='pt');
+  document.querySelectorAll('[data-es]').forEach(el=>{ el.innerHTML = el.dataset[l]; });
+  calcAll();
+}
+document.querySelectorAll('input,select').forEach(el=>el.addEventListener('input',calcAll));
+setLang('es');
+</script>
+</body>
+</html>
